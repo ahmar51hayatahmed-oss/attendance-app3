@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance System</title>
+    <!-- 1. LINK YOUR CSS HERE -->
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+<div class="sidebar">
+    <h2>Smart Attend</h2>
+    <div class="nav-item active">📊 Dashboard</div>
+    <div class="nav-item" onclick="exportData()">📥 Export Daily CSV</div>
+    <div class="nav-item" onclick="generateMonthlySummary()">📊 Download Monthly summary</div>
+   <div class="nav-item" onclick="restoreBackup()">
+    <span>🔄</span> Restore Backup
+</div>
+    <div class="nav-item" onclick="clearData()" style="color: var(--danger); margin-top: auto;">🗑️ Clear All Data</div>
+</div>
+
+<div class="main-content">
+    <div class="header">
+        <h1>Asslamualykum, Adminah</h1>
+        <div id="classStatus" class="stat-card" style="padding: 10px 20px;">Class is CLOSED 🔴</div>
+    </div>
+
+    <!-- Student Check-In (Fixed Tracker) -->
+    <div class="check-in-card">
+        <div class="input-group">
+            <label>Student Name</label>
+            <input type="text" id="name" placeholder="Enter your name...">
+        </div>
+        <div class="button-group">
+            <button onclick="joinClass()" class="btn-success">✅ Sign In</button>
+            <button onclick="leaveClass()" class="btn-danger">❌ Sign Out</button>
+        </div>
+    </div>
+
+    <!-- Metrics Row -->
+    <div class="stats-grid">
+        <div class="stat-card"><h4>Total Registered</h4><p>4</p></div>
+        <div class="stat-card"><h4>Active Now</h4><p id="activeCount">0</p></div>
+        <div class="stat-card"><h4>Missing</h4><p id="missingCount">4</p></div>
+        <button id="toggleBtn" onclick="toggleClass()" class="btn-success">Start New Session</button>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- Main Log -->
+        <div class="card">
+            <h3>Attendance Log</h3>
+            <div id="missingReportSection"></div> <!-- Missing names appear here -->
+            <table width="100%">
+                <thead>
+                    <tr style="text-align: left; color: #b2bec3; font-size: 0.8rem;">
+                        <th>NAME</th>
+                        <th>DATE</th>
+                        <th>JOIN</th>
+                        <th>LEAVE</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceTable"></tbody>
+            </table>
+        </div>
+
+        <!-- Management Side -->
+        <div class="card">
+            <h3>Management</h3>
+            <button class="btn-primary" onclick="givePermission()">🟡 Give Permission</button>
+            <button class="btn-primary" style="background:#fdcb6e" onclick="showMissingStudents()">🔍 Check Missing</button>
+            
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+            
+            <h3>Telegram Reports</h3>
+            <button class="btn-primary" style="background:#6c5ce7" onclick="sendMonthlySummaryToTelegram()">📊 Send Monthly Totals to TG</button>
+        </div>
+    </div>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
